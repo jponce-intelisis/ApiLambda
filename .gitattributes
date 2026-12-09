@@ -1,0 +1,8 @@
+# Normaliza finales de línea para trabajar igual en Windows y Linux.
+* text=auto eol=lf
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary

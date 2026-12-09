@@ -1,0 +1,200 @@
+# Los Endpoints de integración reciben las credenciales cifradas en "credentials" (ADR-022): el Base64 que
+# devuelve SELECT fn_encrypt_credentials('{"campo": "valor"}'::jsonb) en PostgreSQL, con la clave fija que
+# comparte con la API (ADR-023). En texto plano la API responde 400. Ver docs/CIFRADO_CREDENCIALES.md.
+
+@ApiLambda.Api_HostAddress = http://localhost:5099
+
+GET {{ApiLambda.Api_HostAddress}}/api/sistema/estado
+Accept: application/json
+
+###
+
+POST {{ApiLambda.Api_HostAddress}}/api/correo/enviar
+Content-Type: application/json
+
+{
+  "servidor": "smtp.office365.com",
+  "puerto": 587,
+  "credentials": "<Base64 de fn_encrypt_credentials: usuario, contrasena>",
+  "alias": "avisos@empresa.com",
+  "para": ["destino@cliente.com;otro@cliente.com"],
+  "copia": [],
+  "asunto": "Prueba ApiLambda",
+  "cuerpo": "<p>Hola</p>",
+  "adjuntos": [{ "nombre": "nota.txt", "contenido": "aG9sYQ==" }]
+}
+
+###
+
+POST {{ApiLambda.Api_HostAddress}}/api/correo/outlook/enviar
+Content-Type: application/json
+
+{
+  "credentials": "<Base64 de fn_encrypt_credentials: tenantId, clientId, clientSecret>",
+  "remitente": "avisos@contoso.com",
+  "para": ["ana@cliente.com;luis@cliente.com"],
+  "asunto": "Prueba ApiLambda",
+  "cuerpo": "<p>Hola</p>",
+  "adjuntos": [{ "nombre": "nota.txt", "contenido": "aG9sYQ==" }]
+}
+
+###
+
+# cuentaServicio: contenido del archivo JSON de la clave de la cuenta de servicio, como cadena.
+POST {{ApiLambda.Api_HostAddress}}/api/correo/gmail/enviar
+Content-Type: application/json
+
+{
+  "credentials": "<Base64 de fn_encrypt_credentials: cuentaServicio, usuario>",
+  "remitente": "Avisos Empresa <avisos@empresa.com>",
+  "para": ["ana@cliente.com;luis@cliente.com"],
+  "asunto": "Prueba ApiLambda",
+  "cuerpo": "<p>Hola</p>",
+  "adjuntos": [{ "nombre": "nota.txt", "contenido": "aG9sYQ==" }]
+}
+
+###
+
+# Meta: el access token va en el cuerpo (nunca en la URL). Listas con ';' o ','; presupuesto y puja en centavos.
+# imagen: archivo JPG/PNG/GIF/BMP/TIFF en Base64 (aquí, una cabecera JPG mínima que Meta rechazaría).
+POST {{ApiLambda.Api_HostAddress}}/api/meta/anuncios/crear
+Content-Type: application/json
+
+{
+  "credentials": "<Base64 de fn_encrypt_credentials: accessToken>",
+  "pageId": "721071717752517",
+  "adAccountId": "1310718230798493",
+  "nombreFormulario": "Formulario Lead",
+  "tituloAgradecimiento": "¡Gracias!",
+  "agradecimiento": "Te contactaremos pronto",
+  "botonAgradecimiento": "Ver sitio",
+  "urlPrivacidad": "https://alfreds.shop/",
+  "preguntas": ["full_name;email;phone"],
+  "urlSitio": "https://alfreds.shop/",
+  "nombreCampana": "Campaña Prueba",
+  "fechaInicio": "2025-12-23T00:00:00-0600",
+  "fechaFin": "2025-12-24T23:59:00-0600",
+  "nombreConjunto": "Adset Test",
+  "presupuestoDiario": "10000",
+  "paises": ["MX"],
+  "plataformas": ["facebook"],
+  "generos": ["male;female"],
+  "edadMinima": 18,
+  "edadMaxima": 50,
+  "puja": 500,
+  "nombreAnuncio": "Anuncio Prueba",
+  "mensaje": "Grandes ofertas en alfreds shop",
+  "urlPagina": "https://web.facebook.com/profile.php?id=61577659989546",
+  "imagen": "/9j/4AAQSkZJRgABAQ=="
+}
+
+###
+
+POST {{ApiLambda.Api_HostAddress}}/api/meta/anuncios/estatus/consultar
+Content-Type: application/json
+
+{ "credentials": "<Base64 de fn_encrypt_credentials: accessToken>", "anuncioId": "120236000000000000" }
+
+###
+
+POST {{ApiLambda.Api_HostAddress}}/api/meta/anuncios/estatus/actualizar
+Content-Type: application/json
+
+{ "credentials": "<Base64 de fn_encrypt_credentials: accessToken>", "anuncioId": "120236000000000000", "estatus": "ACTIVE" }
+
+###
+
+POST {{ApiLambda.Api_HostAddress}}/api/meta/anuncios/prospectos/consultar
+Content-Type: application/json
+
+{ "credentials": "<Base64 de fn_encrypt_credentials: accessToken>", "anuncioId": "120236000000000000" }
+
+###
+
+# Mismos parámetros y formato que dbo.CRMMailchimpEnviarCorreo (email y name separados por ';').
+POST {{ApiLambda.Api_HostAddress}}/api/mailchimp/campanas/enviar
+Content-Type: application/json
+
+{
+  "subject": "Promoción de noviembre",
+  "fromName": "Notificaciones CRM",
+  "replyTo": "avisos@empresa.com",
+  "email": "ana@cliente.com;luis@cliente.com",
+  "name": "Ana López;Luis Pérez",
+  "html": "<h1>Hola</h1>",
+  "credentials": "<Base64 de fn_encrypt_credentials: apiKey>"
+}
+
+###
+
+# Mismos parámetros que dbo.CRMTwilioEnviarSms.
+POST {{ApiLambda.Api_HostAddress}}/api/twilio/sms/enviar
+Content-Type: application/json
+
+{ "credentials": "<Base64 de fn_encrypt_credentials: accountSid, authToken>", "fromNumber": "+14155238886", "to": "+5215512345678", "message": "Su cita es mañana a las 10:00" }
+
+###
+
+# Mismos parámetros que dbo.CRMTwilioEnviarWhatsapp (mediaUrls separadas por ';').
+POST {{ApiLambda.Api_HostAddress}}/api/twilio/whatsapp/enviar
+Content-Type: application/json
+
+{ "credentials": "<Base64 de fn_encrypt_credentials: accountSid, authToken>", "fromNumber": "+14155238886", "to": "+5215512345678", "message": "Le enviamos su cotización", "mediaUrls": "https://cdn.empresa.com/cotizacion.pdf" }
+
+###
+
+# Mismos parámetros que dbo.CRMTwilioEnviarWhatsappTemplate.
+POST {{ApiLambda.Api_HostAddress}}/api/twilio/whatsapp/plantilla/enviar
+Content-Type: application/json
+
+{ "credentials": "<Base64 de fn_encrypt_credentials: accountSid, authToken>", "fromNumber": "+14155238886", "to": "55 1234 5678", "contentSid": "HX<32 hexadecimales>", "variablesJson": "{\"1\":\"Alfredo\",\"2\":\"FOLIO-123\"}" }
+
+###
+
+# Mismos parámetros que dbo.CrearPublicidadCompleta (imagen1..imagen10 en Base64; fechas en UTC).
+POST {{ApiLambda.Api_HostAddress}}/api/linkedin/campanas/crear
+Content-Type: application/json
+
+{
+  "credentials": "<Base64 de fn_encrypt_credentials: clientId, clientSecret, refreshToken>", "version": null,
+  "cuentaPublicitariaId": "512345678", "paginaEmpresaId": "98765",
+  "presupuestoTotal": 7500, "presupuestoDiarioMinimo": null,
+  "textoAnuncio": "Conoce nuestro ERP", "textoAlternativoImagen": "ERP en la nube",
+  "imagen1": "<imagen JPG/PNG/GIF en Base64>",
+  "urlDestino": "https://www.ejemplo.com/landing",
+  "fechaInicio": "2026-12-01T00:00:00", "fechaFin": "2026-12-31T00:00:00",
+  "activarAlFinal": false, "expansionAudienciaHabilitada": false,
+  "formHeadline": "Solicita información", "formDetalles": "Te contactamos en 24 h", "formMensajeConfirmacion": "¡Gracias!",
+  "privacyPolicyUrl": "https://www.ejemplo.com/privacidad", "privacyPolicyTexto": "Aviso de privacidad",
+  "preguntasPredefinidas": "FIRST_NAME;LAST_NAME;EMAIL", "preguntasPersonalizadas": null, "segmentacionJson": null
+}
+
+###
+
+# Mismos parámetros que dbo.CambiarEstadoPublicidad (activar: true → ACTIVE, false → PAUSED).
+POST {{ApiLambda.Api_HostAddress}}/api/linkedin/campanas/estado/cambiar
+Content-Type: application/json
+
+{ "credentials": "<Base64 de fn_encrypt_credentials: clientId, clientSecret, refreshToken>", "cuentaPublicitariaId": "512345678", "campaignUrn": "929623786", "activar": false }
+
+###
+
+# Mismos parámetros que dbo.GetCampaignStatus.
+POST {{ApiLambda.Api_HostAddress}}/api/linkedin/campanas/estado/consultar
+Content-Type: application/json
+
+{ "credentials": "<Base64 de fn_encrypt_credentials: clientId, clientSecret, refreshToken>", "accountId": "512345678", "campaignUrn": "urn:li:sponsoredCampaign:929623786" }
+
+###
+
+GET {{ApiLambda.Api_HostAddress}}/health/live
+
+###
+
+GET {{ApiLambda.Api_HostAddress}}/health/ready
+
+###
+
+GET {{ApiLambda.Api_HostAddress}}/openapi/v1.json
+
+###

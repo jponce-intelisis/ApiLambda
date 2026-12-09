@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Contratos HTTP compartidos. Sin dependencias de otros proyectos de la solución. -->
+</Project>

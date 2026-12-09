@@ -1,0 +1,42 @@
+{
+    "validos": [
+        {
+            "nombre": "caracteres_especiales",
+            "cifrado": "ww0ECQMCOv+mcDc6KORi0sAkAfT+ANqeTZKCrUI9jWuAyrwv0tOp43QS01Kue5avk2bCPaMNm2U/AYEiOseisbvFkiLlXcbZGM3o4X8iSVmhWCUz4RYAwdOExsQtkV4C2Mat41FB2cmPippu9f4HKW6LVQ4bcbLfXTbI21dSD65uoLqQu7LeN/UXERWLc1osi5AjNybUCN6+Hl2uJGr2k38LY99mRTiON/26XK3guLdt8AskbFrd76Au3vIDwCWL67HzoRsW5xkL7thIXVpT+Lys5bDCLmcqTuD3379bWB2mi/VvDbxSxUXRoc4R4abPCpBwAZbs",
+            "credenciales": "{\"usuario\": \"José Ñúñez <jose@empresa.mx>\", \"contrasena\": \"á é í ó ú ü ñ Ñ ¿? ¡! \\\"comillas\\\" 'simples' \\\\ barra / \\n salto \\r\\n crlf \\t tab € 中文 😀 é ​\"}",
+            "cifradoOtraVez": "ww0ECQMCric74n29gXli0sAkAdX9AyNyNikXE7VRSZTisiWFqa3w/AILTq8miRgSms666LZGZyeLSrDMuTl2oPHTDkuU0ogGpqiUU5IRTviqm9D5xjpKfwMHjl6bZQEzuSbhY5kHqMPwwbbjX64XKbmbZLk9eeT3WEzoSJTjSDwJ/KR2xyp+UYRFyqZoT3LeXW2hJppRQYuaW6yqfV5Hadxyl5YVBpFp8sotUyGZ9ie7AJJAfTY9LSFSwCtQ7wA6omqU8xjGGzR5pzSlFZFPrGiUncABzwUjjeu8ZzNIk0L7akolbrayoi6I3pvA7TS5aOrVwNaS"
+        },
+        {
+            "nombre": "cuenta_servicio_gmail",
+            "cifrado": "ww0ECQMC37cFccLA6b1/0sBJAXcbDS99X+76H+00kW+fcti8inIio0b0l6HEpZHSaw9aGsm7MS+Cm2bnQzfA6GzDzqGPrG4/bJf+Cw2xPEqmFtFDRECvUghcUicVArQECpv6lvMrg6KVgJpZ57V6OmBxrKlAkzeJBE6RrK0g7qMfWxnAbMVzZDVjXyv+ivdKwzP2exEzpCG0y6rYLDeDYWHqctTdQWwPxI6DbnivUV0jersaAU7KWNsPucxNl7rF6Hk8qNSUFtIZjVJajXOSCwtxc8V720Z9U9VlPiAWr1trjkdpJALKCV/j7oRChbnjon8ARS+o6b1q2l3NSbE9eu1kKK0rgGk7ieeWYxQaxPqF846PokHQ/Ysw6Q==",
+            "credenciales": "{\"usuario\": \"buzon@empresa.mx\", \"cuentaServicio\": \"{\\\"type\\\":\\\"service_account\\\",\\\"client_email\\\":\\\"x@y.iam.gserviceaccount.com\\\",\\\"private_key\\\":\\\"-----BEGIN PRIVATE KEY-----\\nMIIB\\n-----END PRIVATE KEY-----\\n\\\"}\"}",
+            "cifradoOtraVez": "ww0ECQMCBq3b4yaU4I5o0sBJAfthWxriZ+VX+7gBH7wVKcao10+ArFKaiw0XmZZ8ulY7veCzgNg/xuex8064lLXjGn6FcyAfpEuU991IsGeLuZ1wy6s2T5QbmT7wwEgkUaMJPRu4GcAMNSxWpadEv0B2YYH4H6BJE/3CrA/s/hR5jk41XKF7WoTJNY1lmzwUYk3xZjFJZ+aPJBxTGxzGTj9EtdTp8Mb74L6IPd/YKmFwnfhGYPbFc6DNsaSteU+k7X5vm5UEBrlkS8t/IPyRPIlGfrZDvEqnzM30lc4DcEWrFDkYH3KldLxOnNBkwFsB5LlgnMvgBI62ZyRCs5d9wa6dDCPF5BPM7vkqriqs6cbnxoCDAEkRgfLB2A=="
+        },
+        {
+            "nombre": "twilio",
+            "cifrado": "ww0ECQMC1ymzeoO7GPt90pYBIROIzZghzsC2uTtGfhJx4Y3hCgsO6ubaZ6nwJd7fwwUYAR30qeFqxh87Q5hoKLH28MIYABm2vx9O12OIb11CjP7J5kXG5dOiCJOq40LAWop8RuQzHKEN26GNILD9Kkrzfg+wTdRR2Ak1fAU2bj6Ppwio1QU5a1tSSMkis7/8I6o9/ft/YOyJQH30NExTsx/PuFcPwEc=",
+            "credenciales": "{\"authToken\": \"0123456789abcdef0123456789abcdef\", \"accountSid\": \"AC0123456789abcdef0123456789abcdef\"}",
+            "cifradoOtraVez": "ww0ECQMCY/ahyaunBd5n0pYBWoAR+Dp8qVsNCQ/FYmsL9dq5p/DzH72t66HpxyM1TG6SHGfsAeGt+GAUEqJiGQmLeWwaSe2nKs7Sq5ZlIqVnfdF1UR3NCV/jwu/KQGbCT2a/kxYfVh3DXnntQMkDREKEprT9Yz77kWkNBQeG10wsoNdxZt9WyN1WpPYUWaeOIHrPPGZoFGrqtDxLkbCS+63D1cc09Wo="
+        },
+        {
+            "nombre": "vacio",
+            "cifrado": "ww0ECQMCevKxnWZSd2hr0jMBxU4RwVbKODrrOVoisvJr0/SB0XC4GZs5rnU+rffitOpaR6bmUGilBh0c7cSXxAZPNbg=",
+            "credenciales": "{}",
+            "cifradoOtraVez": "ww0ECQMCkF4BEQTsTSR/0jMB3EpXzRm7ui3f+i7+xWaWGXZkNr2Nar/XKXd5p10asMQMgSDNbSGfF4srL9wycpWEwDQ="
+        }
+    ],
+    "generado": "2026-12-03T19:33:31Z",
+    "pgcrypto": "1.4",
+    "invalidos": {
+        "aes128": "ww0EBwMC7Tyq5j7aaydr0kABsn0Y7em5yzh1wWo6XS915zFfmNU48M40Kzn6e2mQfJnarw+tbKicZaYl3pLDlxEQFWqi33wsx9GCIOox35Nr",
+        "noJson": "ww0ECQMCMTH9IoF/HPhr0kABUug/xyz7a6C+3P40hrpl50MgML9OmBmmzCaPtpevxgnjuxPwu794kvQiMHGd6modaRxQb7bo/B6AoKyQ/d0l",
+        "sinMdc": "ww0ECQMC5aGDifRLNrd4ySnortzLlNASh3ItDsstso9iN1ZzalR81fQNPWrKGG1cTHdI59sn11L0Xw==",
+        "arreglo": "ww0ECQMCcTY6wezbUPxk0jsBNXSq0oHf/KB58tIMT7dZ+VC2kbkbF8ZCBzNy4F635Bv0s5hb5FS9OeFe8URv6zNSwxvXEKeoNATtUQ==",
+        "otraClave": "ww0ECQMCAACzibDq9+x80kABpYoDWI7iLUUG6pt31GBXVDV0BzR0sB+ad7HVkKlqVDyw5VE6jVoDZqMlwmC/6gs1+SLA53f/ZaYY6Afx1gyB"
+    },
+    "comprimido": {
+        "cifrado": "ww0ECQMCblmgcbiZSKNn0lkBw/RmTGvTmpGxnodZkxcj0fi9ODfw4qOnXGhaoT9G5YfrgDldznlwQRHuUDvHckvRMN3cdO8BsGmdkNkulOstHuK0XqXey96NBCquwumS5/R7pmtvA+cHvg==",
+        "credenciales": "{\"apiKey\": \"0123456789abcdef-us21\"}"
+    },
+    "postgresql": "18.6"
+}

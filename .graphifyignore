@@ -1,0 +1,25 @@
+# Exclusiones del análisis de Graphify (sintaxis de .gitignore). Ver docs/GRAPHIFY.md.
+# Binarios y salidas de compilación
+bin/
+obj/
+artifacts/
+TestResults/
+*.dll
+*.exe
+*.pdb
+# Paquetes descargados y cachés
+.nuget/
+packages/
+node_modules/
+# Salida del propio Graphify
+graphify-out/
+# Secretos y certificados (no deberían existir en el repositorio)
+.env
+*.pfx
+*.p12
+*.key
+*.pem
+secrets.json
+appsettings.*.local.json
+# Documentación: se lee directamente; en el grafo crea nodos homónimos de los proyectos.
+*.md

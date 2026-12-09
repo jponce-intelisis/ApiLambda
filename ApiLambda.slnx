@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="ApiLambda.Tests/ApiLambda.Tests.csproj" />
+  </Folder>
+  <Project Path="ApiLambda.Api/ApiLambda.Api.csproj" />
+  <Project Path="ApiLambda.Application/ApiLambda.Application.csproj" />
+  <Project Path="ApiLambda.Contracts/ApiLambda.Contracts.csproj" />
+  <Project Path="ApiLambda.Infrastructure/ApiLambda.Infrastructure.csproj" />
+</Solution>

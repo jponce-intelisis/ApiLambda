@@ -1,0 +1,35 @@
+# Propósito: verificar en cada push y pull request que la solución restaura, compila
+# (con advertencias como errores) y supera las pruebas en Linux y en Windows,
+# y que la API arranca y responde en ambos sistemas. Ver docs/MULTIPLATAFORMA.md.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    name: verificar (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore, build, test y prueba de humo
+        shell: bash
+        run: bash ./scripts/verificar.sh

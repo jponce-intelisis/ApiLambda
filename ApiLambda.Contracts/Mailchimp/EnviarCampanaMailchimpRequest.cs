@@ -16,7 +16,7 @@ namespace ApiLambda.Contracts.Mailchimp;
 /// <param name="Email">Direcciones de los destinatarios separadas por <c>;</c>.</param>
 /// <param name="Name">Nombres de los destinatarios separados por <c>;</c>, en el mismo orden que <paramref name="Email"/>. La primera palabra es el nombre (<c>FNAME</c>) y el resto el apellido (<c>LNAME</c>).</param>
 /// <param name="Html">Contenido HTML de la campaña.</param>
-/// <param name="ApiKey">API key de Mailchimp con su centro de datos, p. ej. <c>0123456789abcdef0123456789abcdef-us21</c>.</param>
+/// <param name="ApiKey">API key de Mailchimp con su centro de datos, p. ej. <c></c>.</param>
 public sealed record EnviarCampanaMailchimpRequest(
     string? Subject,
     string? FromName,

@@ -1,19 +1,36 @@
--- Ejemplo:
---   SELECT ok, okref
---     FROM sendsmtp(
---            'smtp.office365.com', '587', 'cuenta@empresa.com', :'contrasena',
---            'avisos@empresa.com', 'destino@cliente.com;otro@cliente.com',
---            'Asunto', '<p>Hola</p>',
---            parattach_name_1 => 'nota.txt', parattach_file_1 => convert_to('hola', 'UTF8'));
+-- ============================================================
+-- Implementación (2026-12-08) — reemplaza la función stub
+-- En lugar de enviar el correo desde el servidor de base de datos, llama al
+-- Endpoint POST <ApiServiciosUrl>/api/correo/enviar de ApiLambda, que envía por
+-- SMTP con la cuenta indicada. Mismo orden de parámetros que SMTPCLR.EnvioMAIL
+-- (los SP la llaman por posición con 20 argumentos).
 --
--- Se crea en el primer esquema del search_path; calificar el nombre si los
--- llamantes usan otro esquema (por ejemplo dbo.sendsmtp).
--- =============================================================================
+-- Requisitos:
+--   - Extensión http (pgsql-http 1.5 o superior): http_post, http_response.
+--   - dbo.EncriptaCredenciales(jsonb) (cifrado de credenciales, pgcrypto).
+--   - dbo.version2.apiserviciosurl con el host del API (https://host/). Si
+--     Version2 no tiene registro o la URL está vacía, la función lanza una
+--     excepción sin llamar a la API.
+--   - Quien llama necesita SELECT sobre dbo.version2.
+--
+-- Diferencias con la función CLR:
+--   - Usuario y contraseña viajan cifrados (pgp_sym_encrypt, AES-256) en el
+--     campo credentials.
+--   - parfiles (rutas de archivo) no se admite: si viene informado devuelve
+--     ok = '-1'. Los adjuntos van en attach_name/attach_file.
+--   - Un adjunto sin nombre (NULL, '' o solo espacios) o sin contenido (NULL o
+--     '\x') se ignora; solo se envían los pares completos.
+--   - El correo se envía aunque la transacción que llama haga ROLLBACK, y la
+--     transacción queda abierta mientras la API responde (máximo 35 s).
+--
+-- Resultado:
+--   ok = '0',  okref = ''          el servidor SMTP aceptó el correo.
+--   ok = '-1', okref = <motivo>    datos inválidos, servidor rechazó el envío o
+--                                  la API no respondió.
+-- ============================================================
 
 
-DROP FUNCTION IF EXISTS sendsmtp(text, text, text, text, text, text, text, text, text, text, text, text, bytea, text, bytea, text, bytea, text, bytea, text, bytea);
-
-CREATE OR REPLACE FUNCTION sendsmtp(
+CREATE OR REPLACE FUNCTION dbo.sendsmtp(
     parserver        text,
     parport          text,
     parusermail      text,
@@ -58,7 +75,7 @@ BEGIN
     -- Host del API central de servicios; Version2 tiene cero o un registro.
     SELECT ApiServiciosUrl
       INTO v_url_api_servicios
-      FROM Version2;
+      FROM dbo.Version2;
 
     IF NOT FOUND OR nullif(btrim(v_url_api_servicios), '') IS NULL THEN
         RAISE EXCEPTION 'No existe una URL válida de ApiServiciosUrl en Version2';
@@ -85,11 +102,13 @@ BEGIN
         RETURN;
     END IF;
 
-    -- Se envían los pares con nombre o contenido; la API informa del que falte.
+    -- Solo se envían los pares con nombre (no vacío ni solo espacios) y contenido
+    -- (no NULL ni '\x'); el resto se ignora para que la API no los rechace.
     FOR i IN 1..5 LOOP
-        IF v_nombres[i] IS NOT NULL OR v_archivos[i] IS NOT NULL THEN
+        IF nullif(btrim(v_nombres[i], E' \t\r\n'), '') IS NOT NULL
+           AND coalesce(length(v_archivos[i]), 0) > 0 THEN
             v_adjuntos := v_adjuntos || jsonb_build_array(jsonb_build_object(
-                'nombre', v_nombres[i],
+                'nombre', btrim(v_nombres[i], E' \t\r\n'),
                 -- encode() corta el Base64 cada 76 caracteres.
                 'contenido', translate(encode(v_archivos[i], 'base64'), E'\n', '')));
         END IF;
@@ -142,7 +161,3 @@ BEGIN
         END);
 END;
 $$;
-
-COMMENT ON FUNCTION sendsmtp(text, text, text, text, text, text, text, text, text, text, text, bytea, text, bytea, text, bytea, text, bytea, text, bytea) IS
-    'Equivalente de dbo.SendSMTP (SMTPCLR.EnvioMAIL) que envía el correo a través del Endpoint POST .../correo/enviar de ApiLambda. Devuelve ok = ''0'' si se envió u ok = ''-1'' con el motivo en okref.';
-

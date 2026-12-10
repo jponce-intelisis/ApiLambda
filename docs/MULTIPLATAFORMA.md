@@ -68,6 +68,10 @@ dotnet run --project ApiLambda.Api
 | Puertos | `launchSettings.json` solo en desarrollo; en despliegue usar `ASPNETCORE_URLS` o `ASPNETCORE_HTTP_PORTS`. En Linux, puertos < 1024 requieren privilegios: usar ≥ 1024 detrás de un proxy. |
 | Dependencias de Windows | Ninguna: sin IIS, Registry, COM ni PowerShell en el código. |
 
+## Despliegue en Ubuntu / AWS EC2 (implementado)
+
+Paquete self-contained con systemd + nginx en [`deployLinux/`](../deployLinux/README.md): `.\deployLinux\publicar.ps1` genera `apilambda-linux-x64.tar.gz` (o `-Arquitectura arm64`) y `instalar.sh` lo instala en el servidor. Binario linux-x64 probado en Ubuntu (WSL2) el 2026-12-09: `/health/live`, `/health/ready`, `/api/sistema/estado` y rechazo 400 de credenciales en texto plano; `instalar.sh` solo verificado en sintaxis (`bash -n`), pendiente de ejecutarse en una EC2 real.
+
 ## Opciones de despliegue (no implementadas todavía)
 
 Publicación portable (framework-dependent):

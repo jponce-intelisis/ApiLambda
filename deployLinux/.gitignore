@@ -1,0 +1,4 @@
+# Artefactos generados por publicar.ps1 / publicar.sh (~110 MB): se regeneran, no se versionan.
+paquete/
+publish/
+*.tar.gz

@@ -1,0 +1,27 @@
+[Unit]
+Description=ApiLambda (ASP.NET Core 10)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=apilambda
+Group=apilambda
+WorkingDirectory=/opt/apilambda
+# Publicación self-contained: no requiere instalar el runtime de .NET en el servidor.
+ExecStart=/opt/apilambda/ApiLambda.Api
+EnvironmentFile=/etc/apilambda/apilambda.env
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+SyslogIdentifier=apilambda
+
+# Endurecimiento básico.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

@@ -62,6 +62,9 @@ CREATE OR REPLACE FUNCTION dbo.EncriptaCredenciales(
 RETURNS text
 LANGUAGE plpgsql
 VOLATILE
+-- pgp_sym_encrypt se busca en dbo (o todavía en public), sin depender del
+-- search_path de la sesión.
+SET search_path = pg_catalog, dbo, public
 AS $$
 DECLARE
     -- Clave compartida fija (ADR-023): la misma que fn_decrypt_credentials,
@@ -86,7 +89,7 @@ BEGIN
 END;
 $$;
 
-COMMENT ON FUNCTION EncriptaCredenciales(jsonb) IS
+COMMENT ON FUNCTION dbo.EncriptaCredenciales(jsonb) IS
     'Cifra un objeto JSON de credenciales con pgp_sym_encrypt (AES-256, MDC) y la clave compartida fija; devuelve el mensaje OpenPGP en Base64.';
 
 
